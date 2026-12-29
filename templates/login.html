@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cipher - Authentication Gateway</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Segoe UI", system-ui, sans-serif;
+        background-color: #020617;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #e2e8f0;
+      }
+      .login-container {
+        background: linear-gradient(180deg, #0f172a 0%, #020617 100%);
+        border: 1px solid #1e293b;
+        border-radius: 12px;
+        padding: 2.5rem;
+        width: 100%;
+        max-width: 400px;
+        box-shadow:
+          0 0 40px rgba(79, 70, 229, 0.15),
+          inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      }
+      .login-header {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+      .login-header h1 {
+        font-size: 1.75rem;
+        font-weight: 600;
+        color: #f1f5f9;
+        letter-spacing: 0.05em;
+      }
+      .login-header p {
+        margin-top: 0.5rem;
+        font-size: 0.875rem;
+        color: #94a3b8;
+      }
+      /* CSS class is always here, but only used when the HTML calls it */
+      .error-message {
+        background-color: rgba(220, 38, 38, 0.15);
+        border: 1px solid #dc2626;
+        color: #fca5a5;
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+        font-size: 0.875rem;
+        text-align: center;
+      }
+      .form-group {
+        margin-bottom: 1.25rem;
+      }
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-size: 0.875rem;
+        color: #94a3b8;
+      }
+      .form-group input {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        background-color: #0f172a;
+        border: 1px solid #334155;
+        border-radius: 8px;
+        color: #e2e8f0;
+        font-size: 1rem;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+      .form-group input:focus {
+        outline: none;
+        border-color: #4f46e5;
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.25);
+      }
+      .form-group input::placeholder {
+        color: #64748b;
+      }
+      .submit-btn {
+        width: 100%;
+        padding: 0.875rem 1.5rem;
+        margin-top: 0.5rem;
+        background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+        border: none;
+        border-radius: 8px;
+        color: #fff;
+        font-size: 0.95rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        cursor: pointer;
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+        text-transform: uppercase;
+      }
+      .submit-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 20px rgba(79, 70, 229, 0.4);
+      }
+      .submit-btn:active {
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-container">
+      <div class="login-header">
+        <h1>CIPHER</h1>
+        <p>AI Assistant — Secure Access Gateway</p>
+      </div>
+
+      {% if error %}
+      <div class="error-message">{{ error }}</div>
+      {% endif %}
+
+      <form method="POST" action="/">
+        <div class="form-group">
+          <label for="username">USERNAME</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Enter credentials"
+            required
+            autocomplete="username"
+          />
+        </div>
+        <div class="form-group">
+          <label for="password">PASSWORD</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter passphrase"
+            required
+            autocomplete="current-password"
+          />
+        </div>
+        <button type="submit" class="submit-btn">INITIALIZE CONNECTION</button>
+      </form>
+    </div>
+  </body>
+</html>
